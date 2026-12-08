@@ -3,7 +3,7 @@ title: "Building my cyberdeck, part 4: From Omarchy to i3"
 description: "Part four of my cyberdeck series covers the operating system: why I tried Omarchy, why I moved to Raspberry Pi OS Lite with i3, and how the desktop ties into the CYD control surface."
 pubDate: "2026-11-30"
 tags: ["Cyberdeck", "Raspberry Pi", "Linux", "i3", "Omarchy"]
-draft: true
+draft: false
 ---
 
 Welcome back! So far in this series, I've covered [where the deck started](/blog/cyberdeck-part-1-where-it-started/), [the prototyping phase](/blog/cyberdeck-part-2-prototyping/), and [the CYD firmware repos](/blog/cyberdeck-part-3-cyd-firmware-repos/). This post is about software of a different kind: the operating system and desktop that run on the Pi itself. Choosing an OS for a cyberdeck is as much about feel as it is about function, and I went through a few options before landing on something that felt right.
