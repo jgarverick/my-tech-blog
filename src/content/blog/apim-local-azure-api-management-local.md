@@ -1,9 +1,9 @@
 ---
 title: "Run APIM Policies Locally (and Offline) with apim-local"
 description: "A local .NET gateway for exercising supported Azure API Management policies against APIOps artifacts, without an Azure connection or cloud round trip."
-pubDate: "2026-12-08"
-updatedDate: "2026-12-08"
+pubDate: "2026-12-11"
 tags: ["Azure API Management", "APIOps", ".NET", "YARP"]
+draft: true
 ---
 Testing an API Management policy change against a deployed gateway adds a cloud round trip to every edit. I built [apim-local](https://github.com/jgarverick/apim-local) so its supported policy subset can run on a developer machine against the artifacts produced by [APIOps](https://github.com/Azure/apiops). With local settings and a local backend, you can exercise request behavior without connecting to Azure or deploying an APIM instance.
 
