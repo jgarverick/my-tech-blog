@@ -13,6 +13,14 @@ _Figure 1 – An illustrative view of the documented request flow, not a product
 
 The gateway reads global, product, API, and operation policies, then resolves `<base />`, policy fragments, and named values. APIM-style `@(...)` and `@{...}` expressions are compiled with Roslyn as part of configuration loading, so errors can be traced to their policy source.
 
+<aside class="callout">
+<p><strong>APIOps: API configuration as code.</strong> The APIOps toolchain extracts APIM service configuration into files that can be reviewed and promoted through source control and CI/CD. <code>apim-local</code> reads those artifacts to exercise supported policies locally. The original <a href="https://github.com/Azure/apiops">Azure/apiops</a> repository is archived; its notice points to Microsoft's <a href="https://github.com/Azure/apiops-cli">apiops-cli</a>.</p>
+</aside>
+
+<aside class="callout">
+<p><strong>YARP: the forwarding layer.</strong> <a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/yarp/direct-forwarding?view=aspnetcore-10.0">YARP</a> is a .NET reverse-proxy toolkit; its <code>IHttpForwarder</code> handles the HTTP hop to a backend. <code>apim-local</code> adds the APIM-specific routing and policy pipeline around it, so local policy behavior can be exercised against a backend without an APIM instance.</p>
+</aside>
+
 A few details shape how it works:
 
 - **Local artifacts and settings stay separate.** APIOps artifacts describe APIs, policies, products, subscriptions, and backends. The local settings file supplies values that should not come from an extract, including subscription keys, secret named values, and local backend URLs. Publisher overrides can sit between those two sources.
