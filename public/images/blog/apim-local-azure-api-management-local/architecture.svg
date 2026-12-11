@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title description">
   <title id="title">apim-local request flow</title>
-  <desc id="description">APIOps artifacts, publisher overrides, and local settings are loaded into the gateway, where APIM policy scopes run before and after YARP forwards a request to a backend. The local control surface displays traces and request stages.</desc>
+  <desc id="description">APIOps artifacts, publisher overrides, and local settings are loaded into the gateway, where APIM policy scopes run before and after YARP forwards a request to a backend. The v1 gateway is available through NuGet, Docker, and the VS Code Marketplace.</desc>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
       <path d="M0 0L10 5L0 10Z" fill="#475569" />
@@ -43,4 +43,11 @@
   <path d="M770 320V280" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)" />
 
   <text x="945" y="365" fill="#475569" font-family="Segoe UI, sans-serif" font-size="14">Illustrative; not a screenshot</text>
+
+  <rect x="40" y="430" width="1120" height="72" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2" />
+  <text x="60" y="458" fill="#0f172a" font-family="Segoe UI, sans-serif" font-size="17" font-weight="700">Available in v1.0.1</text>
+  <text x="250" y="458" fill="#334155" font-family="Segoe UI, sans-serif" font-size="15">.NET tool: NuGet apim-local</text>
+  <text x="510" y="458" fill="#334155" font-family="Segoe UI, sans-serif" font-size="15">Container: ghcr.io/jgarverick/apim-local</text>
+  <text x="855" y="458" fill="#334155" font-family="Segoe UI, sans-serif" font-size="15">VS Code: jgarverick.apim-local</text>
+  <text x="60" y="486" fill="#475569" font-family="Segoe UI, sans-serif" font-size="14">Illustrative architecture and distribution view; not a product screenshot.</text>
 </svg>
