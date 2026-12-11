@@ -141,9 +141,18 @@ td {
 }
 blockquote {
 	margin: 0 0 1.25em;
-	padding: 0.25em 0 0.25em 1.25em;
+	padding: 0.8em 1em;
+	background: var(--surface);
+	border: 1px solid var(--border);
 	border-left: 4px solid var(--accent);
+	border-radius: 6px;
 	color: var(--muted);
+}
+blockquote p {
+	margin: 0;
+}
+blockquote strong {
+	color: var(--heading);
 }
 hr {
 	border: none;
