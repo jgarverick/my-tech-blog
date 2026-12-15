@@ -36,9 +36,9 @@ builder.AddDotnetProject("storefront", "../Storefront/Storefront.csproj")
     .WaitFor(apim);
 ```
 
-It's important to note what isn't in that code. The Catalog API's policies, operations, and `catalog-backend` backend all come from the same artifacts that deploy it to Azure, so nothing about the API itself gets redefined in C#. `WithBackend` only tells the gateway that, locally, `catalog-backend` means whatever address Aspire gives the Catalog project. The Storefront, in turn, calls `http://apim/catalog/items` through service discovery, and its `WithReference` call hands it the subscription key as `APIM__SUBSCRIPTION_KEY`, so it calls the gateway the same way it would call API Management in Azure.
+The Catalog API's policies, operations, and `catalog-backend` backend all come from the same artifacts that deploy it to Azure, so nothing about the API itself gets redefined in C#. `WithBackend` only tells the gateway that, locally, `catalog-backend` means whatever address Aspire gives the Catalog project. The Storefront, in turn, calls `http://apim/catalog/items` through service discovery, and its `WithReference` call hands it the subscription key as `APIM__SUBSCRIPTION_KEY`, so it calls the gateway the same way it would call API Management in Azure.
 
-A few details shape how the integration behaves:
+A few details about how the integration behaves:
 
 - **Three ways to run the gateway.** `AddApimLocal` runs the container image, tagged with the package's own version so the two never drift apart. If you don't have a container runtime, or you want the fastest debugger attach, `AddApimLocalTool` runs the `apim-local` .NET tool instead, and `AddApimLocalProject` runs a local copy of the gateway project for anyone working on apim-local itself.
 - **Settings layer over your local file.** Backends, API service URLs, named values, and subscriptions from the AppHost reach the gateway as `ApimLocal__*` environment variables, which it layers over `apim-local.yaml` entry by entry. A team can keep its settings file for running the gateway on its own, and let the AppHost override only what Aspire runs. Secret parameters only ever reach the gateway through its environment, never a file.
